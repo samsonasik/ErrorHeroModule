@@ -116,7 +116,7 @@ describe('LoggingFactorySpec', function (): void {
 
         });
 
-        it('instance of Logging without bring Laminas\Mail\Message and Laminas\Mail\Transport if email-notification-settings is disabled', function (): void {
+        it('instance of Logging without bring ' . Message::class . ' and Laminas\Mail\Transport if email-notification-settings is disabled', function (): void {
 
             $config = $this->config;
 
@@ -133,7 +133,7 @@ describe('LoggingFactorySpec', function (): void {
 
         });
 
-        it('throw RuntimeException if Logging try bring non-existence Laminas\Mail\Message service while email-notification-settings is enabled', function (): void {
+        it('throw RuntimeException if Logging try bring non-existence ' . Message::class . ' service while email-notification-settings is enabled', function (): void {
 
             $config = $this->config;
             $config['error-hero-module']['email-notification-settings']['enable'] = true;
@@ -154,7 +154,7 @@ describe('LoggingFactorySpec', function (): void {
 
         });
 
-        it('throw RuntimeException if Logging try bring non-existence Laminas\Mail\Transport\TransportInterface service while email-notification-settings is enabled', function (): void {
+        it('throw RuntimeException if Logging try bring non-existence ' . TransportInterface::class . ' service while email-notification-settings is enabled', function (): void {
 
             $config = $this->config;
             $config['error-hero-module']['email-notification-settings']['enable'] = true;
@@ -178,7 +178,7 @@ describe('LoggingFactorySpec', function (): void {
 
         });
 
-        it('instance of Logging with bring Laminas\Mail\Message and Laminas\Mail\Transport if email-notification-settings is enabled and both services exist', function (): void {
+        it('instance of Logging with bring ' . Message::class . ' and Laminas\Mail\Transport if email-notification-settings is enabled and both services exist', function (): void {
 
             $config = $this->config;
             $config['error-hero-module']['email-notification-settings']['enable'] = true;

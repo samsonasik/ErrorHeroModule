@@ -2,6 +2,7 @@
 
 namespace ErrorHeroModule\Spec\Middleware;
 
+use Laminas\Db\Adapter\Adapter;
 use Pdo\Mysql;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\PDO\MySql\Driver;
@@ -288,7 +289,7 @@ describe('MezzioFactory', function (): void {
 
         });
 
-        it('returns Mezzio Middleware instance with create services first for mapped containers and db name not found in adapters, which means use "Laminas\Db\Adapter\Adapter" name', function (): void {
+        it('returns Mezzio Middleware instance with create services first for mapped containers and db name not found in adapters, which means use "' . Adapter::class . '" name', function (): void {
 
             $config = $this->config;
             foreach ($this->mapCreateContainers as $mapCreateContainer) {

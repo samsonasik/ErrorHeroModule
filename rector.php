@@ -13,8 +13,7 @@ return RectorConfig::configure()
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
-        privatization: true,
-        naming: true,
+        privatization: true
     )
     ->withPaths([__DIR__ . '/config', __DIR__ . '/src', __DIR__ . '/spec'])
     ->withRootFiles()

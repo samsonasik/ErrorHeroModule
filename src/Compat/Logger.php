@@ -591,7 +591,7 @@ class Logger implements LoggerInterface
      * @param  bool   $continueNativeHandler
      * @return mixed  Returns result of set_error_handler
      */
-    public static function registerErrorHandler(Logger $logger, $continueNativeHandler = false): false|callable|null
+    public static function registerErrorHandler(self $logger, $continueNativeHandler = false): false|callable|null
     {
         // Only register once per instance
         if (static::$registeredErrorHandler) {
@@ -636,7 +636,7 @@ class Logger implements LoggerInterface
      *
      * @link http://www.php.net/manual/function.register-shutdown-function.php
      */
-    public static function registerFatalErrorShutdownFunction(Logger $logger): bool
+    public static function registerFatalErrorShutdownFunction(self $logger): bool
     {
         // Only register once per instance
         if (static::$registeredFatalErrorShutdownFunction) {
@@ -686,7 +686,7 @@ class Logger implements LoggerInterface
      *
      * @link http://www.php.net/manual/en/function.set-exception-handler.php
      */
-    public static function registerExceptionHandler(Logger $logger): bool
+    public static function registerExceptionHandler(self $logger): bool
     {
         // Only register once per instance
         if (static::$registeredExceptionHandler) {
