@@ -2,6 +2,15 @@
 
 namespace ErrorHeroModule\Spec\Handler\Formatter;
 
+use ErrorHeroModule\Controller\ErrorPreviewController;
+use Laminas\Mvc\Controller\AbstractActionController;
+use Laminas\Mvc\MvcEvent;
+use Laminas\EventManager\EventManager;
+use Laminas\Mvc\Controller\AbstractController;
+use Laminas\Http\PhpEnvironment\Request;
+use Laminas\Http\PhpEnvironment\Response;
+use Laminas\Mvc\DispatchListener;
+use Laminas\Mvc\Application;
 use DateTime;
 use ErrorHeroModule\Handler\Formatter\Json;
 
@@ -25,15 +34,15 @@ describe('Json', function (): void {
                     'file' => '/path/to/app/vendor/samsonasik/error-hero-module/src/Controller/ErrorPreviewController.php',
                     'line' => 11,
                     'error_type' => 'Exception',
-                    'trace' => '#0 /path/to/app/vendor/laminas/laminas-mvc/src/Controller/AbstractActionController.php(78): ErrorHeroModule\\Controller\\ErrorPreviewController->exceptionAction()
-                                #1 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(322): Laminas\\Mvc\\Controller\\AbstractActionController->onDispatch(Object(Laminas\\Mvc\\MvcEvent))
-                                #2 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(179): Laminas\\EventManager\\EventManager->triggerListeners(Object(Laminas\\Mvc\\MvcEvent), Object(Closure))
-                                #3 /path/to/app/vendor/laminas/laminas-mvc/src/Controller/AbstractController.php(105): Laminas\\EventManager\\EventManager->triggerEventUntil(Object(Closure), Object(Laminas\\Mvc\\MvcEvent))
-                                #4 /path/to/app/vendor/laminas/laminas-mvc/src/DispatchListener.php(119): Laminas\\Mvc\\Controller\\AbstractController->dispatch(Object(Laminas\\Http\\PhpEnvironment\\Request), Object(Laminas\\Http\\PhpEnvironment\\Response))
-                                #5 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(322): Laminas\\Mvc\\DispatchListener->onDispatch(Object(Laminas\\Mvc\\MvcEvent))
-                                #6 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(179): Laminas\\EventManager\\EventManager->triggerListeners(Object(Laminas\\Mvc\\MvcEvent), Object(Closure))
-                                #7 /path/to/app/vendor/laminas/laminas-mvc/src/Application.php(332): Laminas\\EventManager\\EventManager->triggerEventUntil(Object(Closure), Object(Laminas\\Mvc\\MvcEvent))
-                                #8 /path/to/app/public/index.php(40): Laminas\\Mvc\\Application->run()
+                    'trace' => '#0 /path/to/app/vendor/laminas/laminas-mvc/src/Controller/AbstractActionController.php(78): ' . ErrorPreviewController::class . '->exceptionAction()
+                                #1 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(322): ' . AbstractActionController::class . '->onDispatch(Object(' . MvcEvent::class . '))
+                                #2 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(179): ' . EventManager::class . '->triggerListeners(Object(' . MvcEvent::class . '), Object(Closure))
+                                #3 /path/to/app/vendor/laminas/laminas-mvc/src/Controller/AbstractController.php(105): ' . EventManager::class . '->triggerEventUntil(Object(Closure), Object(' . MvcEvent::class . '))
+                                #4 /path/to/app/vendor/laminas/laminas-mvc/src/DispatchListener.php(119): ' . AbstractController::class . '->dispatch(Object(' . Request::class . '), Object(' . Response::class . '))
+                                #5 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(322): ' . DispatchListener::class . '->onDispatch(Object(' . MvcEvent::class . '))
+                                #6 /path/to/app/vendor/laminas/laminas-eventmanager/src/EventManager.php(179): ' . EventManager::class . '->triggerListeners(Object(' . MvcEvent::class . '), Object(Closure))
+                                #7 /path/to/app/vendor/laminas/laminas-mvc/src/Application.php(332): ' . EventManager::class . '->triggerEventUntil(Object(Closure), Object(' . MvcEvent::class . '))
+                                #8 /path/to/app/public/index.php(40): ' . Application::class . '->run()
                                 #9 {main}',
                     'request_data' => [
                       'request_method' => 'GET',
